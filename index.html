@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>❤️</title>
+<style>
+    body {
+        margin: 0;
+        background: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    canvas {
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+
+    #text {
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+        margin-top: 20px;
+        font-family: Arial;
+        border-right: 3px solid white;
+        white-space: nowrap;
+        overflow: hidden;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="heartCanvas" width="400" height="350"></canvas>
+<div id="text"></div>
+
+<script>
+const canvas = document.getElementById("heartCanvas");
+const ctx = canvas.getContext("2d");
+
+ctx.fillStyle = "#ff1a1a";
+ctx.beginPath();
+
+for (let i = 0; i <= 360; i++) {
+    let rad = i * Math.PI / 180;
+    let x = 16 * Math.pow(Math.sin(rad), 3);
+    let y = 13 * Math.cos(rad)
+        - 5 * Math.cos(2 * rad)
+        - 2 * Math.cos(3 * rad)
+        - Math.cos(4 * rad);
+
+    x *= 10;
+    y *= -10;
+
+    if (i === 0) {
+        ctx.moveTo(200 + x, 180 + y);
+    } else {
+        ctx.lineTo(200 + x, 180 + y);
+    }
+}
+
+ctx.closePath();
+ctx.fill();
+
+
+// كتابة تدريجية
+const message = "احبك يا شهد ";
+let index = 0;
+const speed = 100;
+const textElement = document.getElementById("text");
+
+function typeWriter() {
+    if (index < message.length) {
+        textElement.innerHTML += message.charAt(index);
+        index++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+setTimeout(typeWriter, 1000);
+</script>
+
+</body>
+</html>
